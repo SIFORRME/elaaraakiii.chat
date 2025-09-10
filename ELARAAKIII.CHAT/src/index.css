@@ -1,0 +1,414 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design system moderne pour lycéens - elaaraKiii.chat */
+
+@layer base {
+  :root {
+    /* Mode clair - Base moderne et lisible */
+    --background: 248 50% 98%;
+    --foreground: 222 15% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 15% 15%;
+
+    /* Bleu moderne principal - plus doux */
+    --primary: 214 95% 93%;
+    --primary-foreground: 214 100% 12%;
+
+    /* Gris très clair pour zones secondaires */
+    --secondary: 220 15% 96%;
+    --secondary-foreground: 222 15% 25%;
+
+    --muted: 220 15% 94%;
+    --muted-foreground: 215 15% 45%;
+
+    /* Accent jaune fun pour interactions */
+    --accent: 45 95% 88%;
+    --accent-foreground: 25 95% 15%;
+
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 15% 90%;
+    --input: 220 15% 96%;
+    --ring: 214 80% 50%;
+
+    /* Couleurs campus spécifiques */
+    --campus-nakhil: 142 70% 50%;
+    --campus-nakhil-foreground: 142 100% 12%;
+    --campus-issil: 20 95% 55%;
+    --campus-issil-foreground: 20 100% 15%;
+    --campus-anglo: 45 95% 60%;
+    --campus-anglo-foreground: 45 100% 15%;
+    --campus-izdihar: 270 70% 60%;
+    --campus-izdihar-foreground: 270 100% 15%;
+
+    /* Jardin Secret - palette douce et romantique */
+    --garden-rose: 330 40% 95%;
+    --garden-rose-foreground: 330 60% 25%;
+    --garden-lavender: 260 35% 94%;
+    --garden-lavender-foreground: 260 60% 30%;
+    --garden-sky: 200 40% 95%;
+    --garden-sky-foreground: 200 70% 25%;
+    --garden-cream: 45 30% 97%;
+
+    /* Gradients modernes */
+    --gradient-primary: linear-gradient(135deg, hsl(214 95% 93%), hsl(220 100% 96%));
+    --gradient-accent: linear-gradient(135deg, hsl(45 95% 88%), hsl(35 90% 85%));
+    --gradient-campus: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+
+    --radius: 0.875rem;
+  }
+
+  .dark {
+    /* Mode sombre - Contraste optimal */
+    --background: 222 25% 8%;
+    --foreground: 220 15% 95%;
+
+    --card: 222 20% 10%;
+    --card-foreground: 220 15% 95%;
+
+    --popover: 222 20% 10%;
+    --popover-foreground: 220 15% 95%;
+
+    /* Bleu électrique pour mode sombre */
+    --primary: 214 100% 70%;
+    --primary-foreground: 222 25% 8%;
+
+    --secondary: 222 15% 15%;
+    --secondary-foreground: 220 15% 80%;
+
+    --muted: 222 15% 12%;
+    --muted-foreground: 215 15% 60%;
+
+    /* Accent jaune vif pour mode sombre */
+    --accent: 45 100% 75%;
+    --accent-foreground: 222 25% 8%;
+
+    --destructive: 0 85% 65%;
+    --destructive-foreground: 220 15% 95%;
+
+    --border: 222 15% 18%;
+    --input: 222 15% 15%;
+    --ring: 214 80% 60%;
+
+    /* Campus en mode sombre */
+    --campus-nakhil: 142 80% 65%;
+    --campus-issil: 20 90% 70%;
+    --campus-anglo: 45 90% 75%;
+    --campus-izdihar: 270 80% 75%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  /* Tailles de police dynamiques */
+  [data-font-size="small"] {
+    font-size: 14px;
+  }
+
+  [data-font-size="medium"] {
+    font-size: 16px;
+  }
+
+  [data-font-size="large"] {
+    font-size: 18px;
+  }
+
+  [data-font-size="small"] .text-sm {
+    font-size: 12px;
+  }
+
+  [data-font-size="large"] .text-sm {
+    font-size: 16px;
+  }
+
+  [data-font-size="small"] .text-lg {
+    font-size: 16px;
+  }
+
+  [data-font-size="large"] .text-lg {
+    font-size: 20px;
+  }
+
+  /* Thèmes modernes personnalisables */
+  [data-theme="soleil"] {
+    --primary: 45 100% 75%;
+    --primary-foreground: 45 100% 15%;
+    --secondary: 35 80% 90%;
+    --secondary-foreground: 35 100% 20%;
+    --accent: 55 90% 70%;
+    --accent-foreground: 55 100% 15%;
+    --background: 45 40% 97%;
+    --foreground: 45 20% 15%;
+    --card: 45 30% 95%;
+    --card-foreground: 45 20% 15%;
+    --border: 45 30% 85%;
+  }
+
+  [data-theme="nuit"] {
+    --primary: 240 60% 70%;
+    --primary-foreground: 240 15% 10%;
+    --secondary: 250 30% 20%;
+    --secondary-foreground: 250 15% 85%;
+    --accent: 260 80% 75%;
+    --accent-foreground: 260 15% 10%;
+    --background: 240 20% 8%;
+    --foreground: 240 15% 92%;
+    --card: 240 15% 12%;
+    --card-foreground: 240 15% 92%;
+    --border: 240 15% 18%;
+  }
+
+  [data-theme="bubblegum"] {
+    --primary: 330 70% 80%;
+    --primary-foreground: 330 100% 15%;
+    --secondary: 320 50% 92%;
+    --secondary-foreground: 320 80% 25%;
+    --accent: 340 80% 75%;
+    --accent-foreground: 340 100% 15%;
+    --background: 330 30% 97%;
+    --foreground: 330 20% 15%;
+    --card: 330 25% 95%;
+    --card-foreground: 330 20% 15%;
+    --border: 330 25% 85%;
+  }
+
+  [data-theme="jungle"] {
+    --primary: 120 60% 55%;
+    --primary-foreground: 120 100% 12%;
+    --secondary: 110 40% 90%;
+    --secondary-foreground: 110 80% 20%;
+    --accent: 130 70% 65%;
+    --accent-foreground: 130 100% 15%;
+    --background: 120 25% 96%;
+    --foreground: 120 20% 15%;
+    --card: 120 20% 94%;
+    --card-foreground: 120 20% 15%;
+    --border: 120 20% 82%;
+  }
+
+  /* Styles de police */
+  [data-font-style="manuscrite"] {
+    font-family: 'Kalam', cursive;
+  }
+
+  [data-font-style="cartoon"] {
+    font-family: 'Fredoka', cursive, sans-serif;
+  }
+
+  [data-font-style="elegant"] {
+    font-family: 'Dancing Script', cursive;
+  }
+
+  [data-font-style="casual"] {
+    font-family: 'Caveat', cursive;
+  }
+
+  [data-font-style="playful"] {
+    font-family: 'Pacifico', cursive;
+  }
+
+  [data-font-style="bold-fun"] {
+    font-family: 'Righteous', cursive;
+  }
+
+  [data-font-style="graffiti"] {
+    font-family: 'Bungee', cursive;
+  }
+
+  [data-font-style="spooky"] {
+    font-family: 'Creepster', cursive;
+  }
+
+  [data-font-style="futuristic"] {
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  [data-font-style="tech"] {
+    font-family: 'Roboto Mono', monospace;
+  }
+
+  /* Styles de texte */
+  [data-text-style="bold"] .message-content {
+    font-weight: bold;
+  }
+
+  [data-text-style="italic"] .message-content {
+    font-style: italic;
+  }
+
+  [data-text-style="underline"] .message-content {
+    text-decoration: underline;
+  }
+
+  /* Casse du texte */
+  [data-text-case="uppercase"] .message-content {
+    text-transform: uppercase;
+  }
+
+  [data-text-case="lowercase"] .message-content {
+    text-transform: lowercase;
+  }
+
+  [data-text-case="capitalize"] .message-content {
+    text-transform: capitalize;
+  }
+
+  /* Animations des messages */
+  [data-message-animation="bounce"] .message-bubble {
+    animation: message-bounce 0.6s ease-out;
+  }
+
+  [data-message-animation="fade"] .message-bubble {
+    animation: message-fade 0.8s ease-out;
+  }
+
+  [data-message-animation="slide"] .message-bubble {
+    animation: message-slide 0.5s ease-out;
+  }
+}
+
+/* Custom scrollbar for chat */
+.chat-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: rgba(13, 27, 62, 0.3);
+  border-radius: 2px;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(13, 27, 62, 0.5);
+}
+
+/* Message bubbles */
+.message-bubble {
+  @apply max-w-xs p-3 rounded-2xl break-words;
+}
+
+@media (min-width: 768px) {
+  .message-bubble {
+    max-width: 28rem;
+  }
+}
+
+.message-bubble.own {
+  @apply bg-primary text-primary-foreground ml-auto;
+}
+
+.message-bubble.other {
+  @apply bg-secondary text-secondary-foreground;
+}
+
+/* Campus colors - système moderne */
+.campus-nakhil { 
+  @apply bg-campus-nakhil text-campus-nakhil-foreground;
+}
+.campus-issil { 
+  @apply bg-campus-issil text-campus-issil-foreground;
+}
+.campus-anglo { 
+  @apply bg-campus-anglo text-campus-anglo-foreground;
+}
+.campus-izdihar { 
+  @apply bg-campus-izdihar text-campus-izdihar-foreground;
+}
+.campus-all { 
+  @apply bg-primary text-primary-foreground;
+}
+
+/* Styles jardin secret */
+.garden-romantic {
+  @apply bg-garden-rose text-garden-rose-foreground;
+}
+.garden-dreamy {
+  @apply bg-garden-lavender text-garden-lavender-foreground;
+}
+.garden-peaceful {
+  @apply bg-garden-sky text-garden-sky-foreground;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Secret Garden animations */
+@keyframes petals-fall {
+  0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes butterfly-flutter {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(20px) rotate(5deg); }
+  50% { transform: translateX(0) rotate(0deg); }
+  75% { transform: translateX(-20px) rotate(-5deg); }
+}
+
+@keyframes envelope-open {
+  0% { transform: scale(0.8) rotate(-5deg); opacity: 0; }
+  50% { transform: scale(1.1) rotate(2deg); opacity: 0.8; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes heart-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+@keyframes message-bounce {
+  0% { transform: translateY(20px) scale(0.8); opacity: 0; }
+  50% { transform: translateY(-5px) scale(1.05); opacity: 0.8; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes message-fade {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes message-slide {
+  0% { transform: translateX(-30px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+.petals-animation {
+  animation: petals-fall 10s linear infinite;
+}
+
+.butterfly-animation {
+  animation: butterfly-flutter 4s ease-in-out infinite;
+}
+
+.envelope-animation {
+  animation: envelope-open 0.8s ease-out;
+}
+
+.heart-pulse {
+  animation: heart-pulse 1.5s ease-in-out infinite;
+}

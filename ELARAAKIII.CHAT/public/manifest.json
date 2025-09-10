@@ -1,0 +1,26 @@
+
+{
+  "name": "elaaraKiii.chat",
+  "short_name": "elaaraKiii",
+  "description": "Discussion anonyme entre étudiants avec modération active",
+  "theme_color": "#0D1B3E",
+  "background_color": "#0D1B3E",
+  "display": "standalone",
+  "orientation": "portrait",
+  "scope": "/",
+  "start_url": "/",
+  "icons": [
+    {
+      "src": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=192&h=192&fit=crop&crop=center",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=512&h=512&fit=crop&crop=center",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ]
+}
